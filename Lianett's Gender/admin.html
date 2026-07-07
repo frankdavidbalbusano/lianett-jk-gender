@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard · Gender Reveal 🤍</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="apple-touch-icon" href="icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Gender Reveal" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --cream:#fbf8f1;--cream2:#f3ede0;
+  --sage:#8a9a7b;--sage-dark:#63735a;--sage-light:#e9ecdf;
+  --beige-line:rgba(160,140,102,.35);--bronze:#a08c66;--brown:#7a6a53;--ink:#544b3d;
+  --pink:#f5dbe2;--pink-dark:#c4849a;--blue:#d8e7f1;--blue-dark:#7499b3;
+  --shadow:0 14px 40px rgba(122,106,83,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;color:var(--ink);
+  background:linear-gradient(170deg,var(--cream) 0%,var(--cream2) 60%,var(--sage-light) 100%);
+  background-attachment:fixed;min-height:100vh;
+  display:flex;justify-content:center;padding:24px 16px 60px;
+}
+.wrap{width:100%;max-width:900px;}
+h1{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(26px,6vw,34px);letter-spacing:2px;color:var(--brown);
+  text-align:center;margin:18px 0 4px;
+}
+.sub{text-align:center;font-size:13px;color:var(--brown);opacity:.8;margin-bottom:26px;}
+
+.card{
+  background:rgba(255,255,255,.88);border:1px solid var(--beige-line);
+  border-radius:20px;box-shadow:var(--shadow);padding:28px 24px;
+}
+.login{max-width:400px;margin:8vh auto 0;}
+.login .icon{text-align:center;font-size:38px;margin-bottom:8px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11.5px;letter-spacing:1.5px;color:var(--brown);margin-bottom:6px;text-transform:uppercase;}
+.field input{
+  width:100%;padding:14px 15px;border:1px solid rgba(122,106,83,.3);border-radius:12px;
+  font-family:'Poppins',sans-serif;font-size:15px;color:var(--ink);background:var(--cream);outline:none;transition:.2s;
+}
+.field input:focus{border-color:var(--sage-dark);background:#fff;box-shadow:0 0 0 3px rgba(138,154,123,.15);}
+.btn{
+  font-family:'Poppins',sans-serif;border:none;cursor:pointer;width:100%;
+  background:linear-gradient(160deg,var(--sage),var(--sage-dark));color:#fff;
+  font-size:15px;font-weight:500;letter-spacing:1px;padding:15px;border-radius:30px;
+  box-shadow:0 8px 20px rgba(99,115,90,.35);transition:.2s;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.err{
+  display:none;margin-top:12px;text-align:center;font-size:13px;
+  color:#a05555;background:#f7e3e3;border-radius:12px;padding:10px;
+}
+.spinner{
+  display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* dashboard */
+#dash{display:none;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px;}
+.stat{
+  background:rgba(255,255,255,.88);border:1px solid var(--beige-line);
+  border-radius:16px;padding:16px 14px;text-align:center;box-shadow:0 6px 16px rgba(122,106,83,.08);
+}
+.stat .num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--sage-dark);line-height:1.1;}
+.stat .lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--brown);margin-top:4px;}
+.stat.boy{background:linear-gradient(160deg,#e9f2f8,var(--blue));}
+.stat.boy .num{color:var(--blue-dark);}
+.stat.girl{background:linear-gradient(160deg,#fbeef2,var(--pink));}
+.stat.girl .num{color:var(--pink-dark);}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.toolbar .left{font-size:13px;color:var(--brown);}
+.tool-btn{
+  font-family:'Poppins',sans-serif;font-size:12.5px;cursor:pointer;
+  border:1px solid var(--sage);color:var(--sage-dark);background:rgba(255,255,255,.6);
+  border-radius:24px;padding:8px 18px;transition:.2s;
+}
+.tool-btn:hover{background:var(--sage-dark);border-color:var(--sage-dark);color:#fff;}
+.table-card{padding:6px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px;}
+th{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--brown);
+  text-align:left;padding:12px 12px;border-bottom:1.5px solid var(--beige-line);white-space:nowrap;
+}
+td{padding:12px;border-bottom:1px solid rgba(160,140,102,.16);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(233,236,223,.4);}
+.chip{display:inline-block;font-size:11.5px;font-weight:500;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+.chip.boy{background:var(--blue);color:var(--blue-dark);}
+.chip.girl{background:var(--pink);color:var(--pink-dark);}
+.chip.none{background:var(--cream2);color:var(--brown);}
+.muted{color:var(--brown);opacity:.75;font-size:12.5px;}
+.del-btn{
+  border:none;background:none;cursor:pointer;
+  color:#b06060;font-size:15px;padding:6px 8px;border-radius:8px;transition:.2s;
+}
+.del-btn:hover{background:#f7e3e3;}
+.del-btn:disabled{opacity:.4;cursor:wait;}
+.empty{text-align:center;padding:36px 10px;color:var(--brown);font-size:14px;}
+@media (max-width:640px){
+  .stat .num{font-size:28px;}
+}
+
+/* aviso "Add to Home Screen" (iPhone/Safari) */
+.ios-hint{
+  display:none;align-items:center;gap:10px;
+  background:var(--sage-light);border:1px solid rgba(138,154,123,.4);
+  border-radius:14px;padding:12px 14px;margin-bottom:16px;
+  font-size:13px;color:var(--ink);line-height:1.5;
+}
+.ios-hint.visible{display:flex;}
+.ios-hint button{
+  margin-left:auto;border:none;background:none;color:var(--brown);
+  font-size:16px;cursor:pointer;padding:4px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gender Reveal · Dashboard</h1>
+  <p class="sub">Lianett &amp; Juan Carlos — live RSVPs 🤍</p>
+
+  <div class="ios-hint" id="ios-hint">
+    <span>📲 <strong>Tip:</strong> add this dashboard to your Home Screen — tap the <strong>Share</strong> button in Safari and choose <strong>"Add to Home Screen"</strong>.</span>
+    <button id="hint-close" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="card login" id="login">
+    <div class="icon">🔐</div>
+    <form id="login-form">
+      <div class="field">
+        <label for="user">Username</label>
+        <input type="text" id="user" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="pass">Password</label>
+        <input type="password" id="pass" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn" id="login-btn">Log in</button>
+      <div class="err" id="login-err"></div>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash">
+    <div class="stats">
+      <div class="stat"><div class="num" id="st-conf">0</div><div class="lbl">RSVPs</div></div>
+      <div class="stat"><div class="num" id="st-pers">0</div><div class="lbl">Total guests</div></div>
+      <div class="stat boy"><div class="num" id="st-boy">0</div><div class="lbl">🩵 Team Boy</div></div>
+      <div class="stat girl"><div class="num" id="st-girl">0</div><div class="lbl">🩷 Team Girl</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="left" id="last-update"></div>
+      <div>
+        <button class="tool-btn" id="refresh-btn">↻ Refresh</button>
+        <button class="tool-btn" id="logout-btn">Log out</button>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Guest</th><th>Team</th><th>Plus one</th><th>Party</th><th></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">No RSVPs yet 🕊️</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// La MISMA URL /exec del Apps Script que usa la invitación
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkamf-UTeP0TVF18Yu47Bmtofc92KAbNZ1_HPws9UzDO0Xw7VVand7l4MlWuS0R7fb/exec";
+
+const loginView = document.getElementById("login");
+const dash = document.getElementById("dash");
+const loginBtn = document.getElementById("login-btn");
+const loginErr = document.getElementById("login-err");
+
+function creds(){
+  try { return JSON.parse(localStorage.getItem("gr_admin")) } catch(e){ return null }
+}
+
+// aviso "Add to Home Screen" solo en iPhone/iPad con Safari (y si no está ya instalado)
+(function(){
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = window.navigator.standalone === true;
+  if (isIOS && !standalone && !localStorage.getItem("gr_hint_off")){
+    document.getElementById("ios-hint").classList.add("visible");
+  }
+  document.getElementById("hint-close").addEventListener("click", () => {
+    document.getElementById("ios-hint").classList.remove("visible");
+    localStorage.setItem("gr_hint_off", "1");
+  });
+})();
+
+async function fetchList(user, pass){
+  const url = SCRIPT_URL + "?action=list&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass);
+  const res = await fetch(url);
+  return res.json();
+}
+
+function fmtDate(iso){
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString("en-US",{month:"short",day:"2-digit"}) + " · " +
+         d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
+}
+
+function render(rows){
+  rows = rows.slice().sort((a,b) => new Date(b.fecha) - new Date(a.fecha));
+  document.getElementById("st-conf").textContent = rows.length;
+  document.getElementById("st-pers").textContent = rows.reduce((s,r) => s + (r.total||1), 0);
+  document.getElementById("st-boy").textContent = rows.filter(r => r.team === "Team Boy").length;
+  document.getElementById("st-girl").textContent = rows.filter(r => r.team === "Team Girl").length;
+  document.getElementById("last-update").textContent = "Updated: " + new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
+
+  const tbody = document.getElementById("rows");
+  tbody.innerHTML = "";
+  document.getElementById("empty").style.display = rows.length ? "none" : "block";
+
+  for (const r of rows){
+    const tr = document.createElement("tr");
+    const chipCls = r.team === "Team Boy" ? "boy" : r.team === "Team Girl" ? "girl" : "none";
+    const chipTxt = r.team === "Team Boy" ? "🩵 Boy" : r.team === "Team Girl" ? "🩷 Girl" : "—";
+    tr.innerHTML =
+      '<td class="muted">' + esc(fmtDate(r.fecha)) + '</td>' +
+      '<td><strong>' + esc(r.nombre + " " + r.apellido) + '</strong></td>' +
+      '<td><span class="chip ' + chipCls + '">' + chipTxt + '</span></td>' +
+      '<td class="muted">' + (r.acompanantes ? esc(r.acompanantes) : "—") + '</td>' +
+      '<td>' + (r.total || 1) + '</td>' +
+      '<td><button class="del-btn" title="Delete" aria-label="Delete RSVP">🗑</button></td>';
+    tr.querySelector(".del-btn").addEventListener("click", (ev) => deleteRSVP(r, ev.currentTarget));
+    tbody.appendChild(tr);
+  }
+}
+
+async function deleteRSVP(r, btn){
+  const c = creds(); if (!c) return;
+  if (!confirm("Delete the RSVP from " + r.nombre + " " + r.apellido + "? This can't be undone.")) return;
+  btn.disabled = true;
+  try {
+    const url = SCRIPT_URL + "?action=delete&fecha=" + encodeURIComponent(r.fecha) +
+                "&user=" + encodeURIComponent(c.u) + "&pass=" + encodeURIComponent(c.p);
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    await load(c.u, c.p, false);
+  } catch (e) {
+    alert("Couldn't delete. Try refreshing the list first.");
+    btn.disabled = false;
+  }
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function load(user, pass, fromLogin){
+  const data = await fetchList(user, pass);
+  if (!data.ok){
+    if (fromLogin) throw new Error(data.error === "auth" ? "Wrong username or password" : "Error: " + data.error);
+    localStorage.removeItem("gr_admin");
+    dash.style.display = "none"; loginView.style.display = "block";
+    return;
+  }
+  localStorage.setItem("gr_admin", JSON.stringify({u:user, p:pass}));
+  loginView.style.display = "none";
+  dash.style.display = "block";
+  render(data.rows);
+}
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  loginErr.style.display = "none";
+  loginBtn.disabled = true;
+  loginBtn.innerHTML = '<span class="spinner"></span>Entrando…';
+  try {
+    await load(document.getElementById("user").value.trim(), document.getElementById("pass").value, true);
+  } catch (err) {
+    loginErr.textContent = err.message || "Couldn't connect. Check your internet and try again.";
+    loginErr.style.display = "block";
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Log in";
+  }
+});
+
+document.getElementById("refresh-btn").addEventListener("click", async () => {
+  const c = creds(); if (!c) return;
+  const btn = document.getElementById("refresh-btn");
+  btn.textContent = "…";
+  try { await load(c.u, c.p, false); } catch(e){}
+  btn.textContent = "↻ Actualizar";
+});
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+  localStorage.removeItem("gr_admin");
+  dash.style.display = "none";
+  loginView.style.display = "block";
+  document.getElementById("pass").value = "";
+});
+
+// sesión activa → entrar directo
+const c = creds();
+if (c) load(c.u, c.p, false).catch(() => {});
+</script>
+</body>
+</html>
